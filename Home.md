@@ -35,3 +35,9 @@ Now double-click the _localDebugInstall.command_ or _localDebugInstall.bat_ scri
 ![Screenshot-2023-04-24-at-10 42 12-AM-2](https://user-images.githubusercontent.com/3396477/233925763-8170b552-7ef2-4e39-abe9-12c9abed7078.png)
 
 Double-click either `run_as_ES.jsx` or `run_as_UXPScript.idjs` to run the UXPScriptSparker.js script in ExtendScript or UXPScript.
+
+For debugging, you can debug in either environment. 
+
+The ExtendScript wrapper can be debugged in VSCode with the ExtendScript debugger installed. There is a VSCode workspace in the environment which has a configuration pre-made.
+
+The UXPScript wrapper can be debugged using the Adobe UXP Developer Tool.

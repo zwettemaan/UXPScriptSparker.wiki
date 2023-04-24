@@ -32,7 +32,7 @@ Navigate into the _devtools_ folder and double-click _detachFromUXPScriptSparker
 
 Now double-click the _localDebugInstall.command_ or _localDebugInstall.bat_ script. This will make the generated code accessible to the InDesign Scripts panel: if InDesign 2023 is running, the script folder should appear.
 
-![Screenshot-2023-04-24-at-10 42 12-AM-2](https://user-images.githubusercontent.com/3396477/233925763-8170b552-7ef2-4e39-abe9-12c9abed7078.png)
+![Screenshot 2023-04-24 at 7 24 35 PM](https://user-images.githubusercontent.com/3396477/233927222-f0390c71-fce4-4b65-9f2b-c37872b71650.png)
 
 Double-click either `run_as_ES.jsx` or `run_as_UXPScript.idjs` to run the UXPScriptSparker.js script in ExtendScript or UXPScript.
 

@@ -10,7 +10,7 @@ If you download the .zip, decompress it first.
 
 Navigate into the _Mac_ or _Windows_ subfolder, depending on your platform.
 
-On Windows you might have to contend with some blue _Windows Defender_ '_Windows protected your PC warning_' dialogs. If and when that happens, click _More Info_ and _Run Anyway_ when that happens.
+On Windows you might have to contend with some blue _Windows Defender_ '_Windows protected your PC warning_' dialogs. If and when that happens, click _More Info_ and _Run Anyway_.
 
 On Mac, you need to de-quarantine the software. Right-click the `initialSetupConfigApp.command`. Then click the `Open` button.
 

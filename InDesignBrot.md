@@ -83,34 +83,5 @@ Sublime Text, Atom,...
 
 Sample word processors: MS Word, TextEdit (Mac), WordPad (Windows),... 
 
-# Disclaimer
-
-This software is provided as is without warranty of any kind, either 
-expressed or implied, including, but not limited to the implied warranties
-of software programs and fitness for a particular purpose. The entire 
-risk as to the quality and performance of the program is with you. 
-If you use the program, please do so with the understanding that you assume 
-all risks of using it. 
- 
-# License
-
-This license covers the 'InDesignBrot' script.
-
-Copyright (c) 2023 by Rorohiko Ltd. All rights reserved.
-
-You may make as many copies of this software and documentation as you wish; 
-give exact copies of the original version to anyone; and distribute the
-software and documentation in its unmodified form as provided on the 
-Rorohiko web site via electronic means.
-
-All copies must include an unmodified copy of this ReadMe file and 
-sample files.
-
-There is no charge for any of the above. 
-
-You are, however, specifically prohibited from charging, or requesting
-donations, for any such copies, however made; and from distributing 
-the software and/or documentation with other products (commercial or 
-otherwise) without prior written permission. 
 
 

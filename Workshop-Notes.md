@@ -27,6 +27,8 @@ For example, the InDesignBrot sample project was generated from UXPScriptSparker
 
 https://github.com/zwettemaan/InDesignBrot/tree/main
 
+Note: the Sparker app can be used to create any kind of 'sparker' meta-project framework. The `Templates` subfolder can be used to carry any kind of project structure.
+
 # DRY (Don’t Repeat Yourself)
 
 Extensive code sharing between UXPScript/ExtendScript/CEP/Node

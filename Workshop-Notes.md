@@ -11,7 +11,7 @@ They both contain a subfolder 'Templates' with a lot of template code - code tha
 https://github.com/zwettemaan/CEPSparker/tree/master/Templates
 https://github.com/zwettemaan/UXPScriptSparker/tree/main/Templates
 
-There is an embedded GUI app, SparkerConfig. Running this will pull the templates through the process and create a new project.
+There is an embedded GUI app, SparkerConfig. Double-clicking the app's icon will pull the templates through the process and create a new project.
 
 Everything is managed through command-line scripts. 
 

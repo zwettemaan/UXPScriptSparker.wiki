@@ -2,9 +2,9 @@
 
 These are two meta-projects. 
 
-CEPSparker is the older one, aimed at CEP/JS/ExtendScript and does not have all latest the bells and whistles. 
+`CEPSparker` is the older one, aimed at CEP/JS/ExtendScript and does not have all latest the bells and whistles. 
 
-UXPScriptSparker is the newer one, currently aimed at UXPScript/ExtendScript/Node.
+`UXPScriptSparker` is the newer one, currently aimed at UXPScript/ExtendScript/Node.
 
 They both contain a subfolder 'Templates' with a lot of template code - code that is not runnable as-is, but first needs to go through a search-and-replace process to make it into actual code.
 

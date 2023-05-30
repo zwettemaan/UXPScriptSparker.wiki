@@ -1,4 +1,61 @@
-DRY (Don’t Repeat Yourself): Extensive code sharing between UXPScript/ExtendScript/CEP/Node
+# CEPSparker and UXPScriptSparker
+
+These are two meta-projects. 
+
+CEPSparker is the older one, aimed at CEP/JS/ExtendScript and does not have all latest the bells and whistles. 
+
+UXPScriptSparker is the newer one, currently aimed at UXPScript/ExtendScript/Node.
+
+They both contain a subfolder 'Templates' with a lot of template code - code that is not runnable as-is, but first needs to go through a search-and-replace process to make it into actual code.
+
+https://github.com/zwettemaan/CEPSparker/tree/master/Templates
+https://github.com/zwettemaan/UXPScriptSparker/tree/main/Templates
+
+There is an embedded GUI app, SparkerConfig. Running this will pull the templates through the process and create a new project.
+
+Everything is managed through command-line scripts. 
+
+On Mac, these scripts are also double-clickable. 
+
+On Windows, these scripts need to be run from a command-line CMD window, preferably with Administrator privileges.
+
+The scripts in the `Mac` or `Windows` subdirectories are helpers you can use all the time while working on the project.
+
+The scripts in `devtools` are meta-scripts which can either 'roll back' the whole meta-project to a clean slate, or detach the meta-project from its Github repository, so it becomes a fresh, new project that can be added to its own git repository. 
+
+For example, the InDesignBrot sample project was generated from UXPScriptSparker, then detached from it:
+
+https://github.com/zwettemaan/InDesignBrot/tree/main
+
+# DRY (Don’t Repeat Yourself)
+
+Extensive code sharing between UXPScript/ExtendScript/CEP/Node
+
+I have an extensive library of 'stuff I've written before' and I find myself going back into my forest of git repos to dig up some function I wrote here or there. Often the function was written 'inside' one environment or the other.
+
+The last few years, I've started writing most of my supporting code in a cross-platform manner.
+
+That means, I am aiming for the lowest common denominator (ExtendScript), and writing code that works in ExtendScript as well as in UXPScript and Node/JS.
+
+In order to help that process, all platform-dependent code is moved behind a set of APIs that provide commonly needed functionality. 
+
+For example, calling `UXES.alert(msg)` will work in all environments. 
+
+The rest of the body of code will never call `alert()` directly. It will always call `UXES.alert` and make the rest of the code oblivious to platform dependencies.
+
+The approach is similar to the concepts behind a PC BIOS or device drivers: hide the specifics behind some API.
+
+To see how this can work, you can have a look at a starter project generated from UXPScriptSparker or CEPSparker.
+
+InDesignBrot is a sample project that was created from UXPScriptSparker, then detached from it.
+
+- `UXES.alert()`:
+
+https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148bac1c6d05/InDesignBrot_helpers/jsx/utils.jsx#L10
+https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148bac1c6d05/InDesignBrot_helpers/idjs/utils.idjs#L10
+https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148bac1c6d05/InDesignBrot_helpers/node/utils.js#L10
+
+
 Shared Service Modules: transparently call across divides into services provided in server, ExtendScript or CEP JavaScript code.
 – allow ExtendScript to call Node/JS functions
 – allow server-based code running in an iframe to call ES functions

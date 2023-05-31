@@ -135,6 +135,10 @@ Caveats: don't emit logging from functions that are used by the logging framewor
 
 The SparkerConfig app has an option to disable/enable log entry/log exit statements; I strongly recommend this be turned on.
 
+Example:
+
+https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148bac1c6d05/InDesignBrot_helpers/shared/utils.js#L11
+
 # Constants and configuration
 
 # InDesign Debugging in CEP/JS/ExtendScript

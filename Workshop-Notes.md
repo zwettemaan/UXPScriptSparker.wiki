@@ -69,8 +69,6 @@ If you don't do this, the project would remain tied to the repository for the me
 
 Start InDesign 2023 and navigate to the Scripts panel. Run either `User - ColoredTextFrames - run_as_ExtendScript.jsx` or `User - ColoredTextFrames - run_as_UXPScript.idjs`
 
-From here we'll do some spelunking in files and folders.
-
 # Don't copy to debug
 
 Both meta-projects, _CEPSparker_ and _UXPScriptSparker_, are set up to avoid 'install to debug' or 'copy to debug'. 
@@ -83,9 +81,9 @@ In the past, I used this approach too and invariably found myself editing the wr
 
 The helper scripts in the Sparker meta-projects instead use symbolic links to make the source code 'appear' in the application's designated folders, so there is ever only one copy of the source code and any changes you'd make will be to the actual source code in the local copy of the repository.
 
-# VSCode workspaces
+# VSCode workspaces/ExtendScript debugging
 
-Both meta-projects come with pre-created VSCode workspace files. 
+Both meta-projects come with pre-made VSCode workspace files. 
 
 In VSCode, select _File - Open Workspace from File..._ and navigate into the ColoredTextFrames/VSCode directory, then open the `ColoredTextFrames.code-workspace` file. Trust the authors when asked the question.
 
@@ -95,9 +93,47 @@ When running an ExtendScript debug configuration, as soon as you hit the 'Play' 
 
 # UXPScript Debugging
 
-UXPScript debugging for InDesign is done by using the _Adobe UXP Developer Tool_. Launch InDesign, then launch the tool, and click _Debug_. Drag and drop the run_as_UXPScript.idjs file into the window to start the debug session.
+UXPScript debugging for InDesign is done by using the _Adobe UXP Developer Tool_. Launch InDesign, then launch the tool, and click _Debug_. Drag and drop the `run_as_UXPScript.idjs` file into the window to start the debug session.
 
 # Logging
+
+Extensive logging is a powerful tool when it comes to diagnosing and debugging, but unless this is done properly from the start of the project, it is often dropped by the way-side and instead all bits and bobs with 'ad-hoc' logging statements are then plastered into the code when some problem emerges. 
+
+Having been caught out too many times in my past, I now will always _first_ make sure logging infrastructure is part of the project. 
+
+Both meta-projects contain logger modules which support typical things like log levels, log-to-console and log-to-file. Extensive logging also goes hand-in-hand with defensive code: your code should _never_ fail silently. If anything is wrong or odd, emit a log entry.
+
+## Log method context
+
+The logging infrastructure provided will deduct the name of the method so we never need to mention the name of the method. 
+
+In other words, don't do
+
+```
+function myfunc() {
+   UXES.logError("myfunc", "something bad happened");
+}
+```
+instead do:
+```
+function myfunc() {
+   UXES.logError(arguments, "something bad happened");
+}
+```
+
+The second form will auto-adjust when we later decide that the method should be renamed to 'myBetterFunc', or when we re-use a blob of code from one method to a similar method.
+
+## Log Entry, Log Exit
+
+I also am a strong advocate of consistent logging of entry and exit into and out of methods. 
+
+Often I need to debug a situation where I cannot use a debugger tool, and switching on entry/exit logs is one way I can still figure out what is going on.
+
+This needs to be done from the start of the project and religiously adhered to.
+
+Caveats: don't emit logging from functions that are used by the logging framework.
+
+The SparkerConfig app has an option to disable/enable log entry/log exit statements; I strongly recommend this be turned on.
 
 # Constants and configuration
 

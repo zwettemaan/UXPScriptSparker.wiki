@@ -11,11 +11,13 @@ They both contain a subfolder 'Templates' with a lot of template code - code tha
 https://github.com/zwettemaan/CEPSparker/tree/master/Templates
 https://github.com/zwettemaan/UXPScriptSparker/tree/main/Templates
 
-There is an embedded GUI app, SparkerConfig. Double-clicking the app's icon will pull the templates through the process and create a new project.
+There is an embedded GUI app, _SparkerConfig_. 
+
+Double-clicking the app's icon will pull the templates through the process and create a new project.
 
 Everything is managed through command-line scripts. 
 
-On Mac, these scripts are also double-clickable. 
+On Mac, these scripts are also double-clickable in the Finder. 
 
 On Windows, these scripts need to be run from a command-line CMD window, preferably with Administrator privileges.
 
@@ -23,11 +25,34 @@ The scripts in the `Mac` or `Windows` subdirectories are helpers you can use all
 
 The scripts in `devtools` are meta-scripts which can either 'roll back' the whole meta-project to a clean slate, or detach the meta-project from its Github repository, so it becomes a fresh, new project that can be added to its own git repository. 
 
-For example, the InDesignBrot sample project was generated from UXPScriptSparker, then detached from it:
+For example, the `InDesignBrot` sample project was generated from `UXPScriptSparker`, then detached from it:
 
 https://github.com/zwettemaan/InDesignBrot/tree/main
 
-Note: the Sparker app can be used to create any kind of 'sparker' meta-project framework. The `Templates` subfolder can be used to carry any kind of project structure.
+Note: the SparkerConfig app can be used to create any kind of 'sparker' meta-project framework. The `Templates` subfolder can be used to carry any kind of project structure.
+
+# Hands on
+
+Preparation for the hands on session: https://coppieters.nz/?p=696
+
+Open the UXPScriptSparker folder in Explorer or Finder, and navigate into `Windows` or `Mac`.
+
+Run the SparkerConfig app.
+
+Leave everything as-is, except for the `STARTERCODE` - pick `ColoredTextFrames`.
+
+Click _Generate_
+
+On Windows, start a CMD window and navigate into the `Windows` folder. 
+On Mac, start a Terminal and navigate into the `Mac` folder.
+
+Run the script `localDebugInstall` (on Mac, it has a `.command` file name extension; on Windows it's a `.bat`).
+
+Run the script `setupLocalLinks`
+
+
+
+
 
 # Reduce globals
 
@@ -77,7 +102,22 @@ https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148b
 
 No protective closures!
 
-Shared Service Modules: transparently call across divides into services provided in server, ExtendScript or CEP JavaScript code.
+# JSInterface
+
+JSInterface is a separate component which I wrote a while ago to offer a counter-weight to what CSInterface is for CEP/JS.
+
+JSInterface allows ExtendScript to transparently call into the CEP/JS code using a mechanism that is very similar to how CSInterface works.
+
+From CEP/JS you would call into ExtendScript 
+
+```
+var number = 2;
+var script = "var result = sqr(" + number + "); var stringResult = '' + result; stringResult";
+var csInterface = new CSInterface();
+csInterface.evalScript(script, function(result) { console.log(result) }); 
+```
+
+# Shared Service Modules: transparently call across divides into services provided in server, ExtendScript or CEP JavaScript code.
 – allow ExtendScript to call Node/JS functions
 – allow server-based code running in an iframe to call ES functions
 – …

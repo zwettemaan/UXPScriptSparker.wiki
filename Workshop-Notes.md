@@ -6,6 +6,8 @@ These are two meta-projects.
 
 `UXPScriptSparker` is the newer one, currently aimed at UXPScript/ExtendScript/Node.
 
+Both of these meta-projects are like Swiss army knives: they contain a whole bunch of useful tools into a single meta-project and allow me to start a new project with all the infrastructure I will need: logging, debugging, testing, utilities and tools, building...
+
 They both contain a subfolder 'Templates' with a lot of template code - code that is not runnable as-is, but first needs to go through a search-and-replace process to make it into actual code.
 
 https://github.com/zwettemaan/CEPSparker/tree/master/Templates
@@ -51,6 +53,28 @@ Run the script `localDebugInstall` (on Mac, it has a `.command` file name extens
 Run the script `setupLocalLinks`
 
 From here we'll do some spelunking in files and folders.
+
+# Don't copy to debug
+
+Both meta-projects are set up to avoid 'install to debug' or 'copy to debug'. 
+
+In many cases, developers will take their source code and then  install it into their target application, duplicating a whole host of files in the process. 
+
+Having two copies of source code on your computer is an invitation for disaster: in the past, I used this approach too and invariably found myself editing the wrong copy of the source code, as I was stepping in the debugger and making tweaks to the installed code rather than the code in the repositoru.
+
+The helper scripts in the sparker meta-projects instead use symbolic links to make the source code 'appear' in the application's designated folders, so there is ever only one copy of the source code and any changes you'd make will be to the actual source code in the local copy of the repository.
+
+# VSCode workspaces
+
+Both meta-projects come with pre-created VSCode workspace files.
+
+Once you've generated a project, you can simply open the workspace file from VSCode, and 'Trust'.
+
+That will also give you a few pre-made debug configurations.
+
+# InDesign Debugging in CEP/JS/ExtendScript
+
+The CEPSparker meta-project 
 
 # Reduce globals
 

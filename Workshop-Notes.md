@@ -137,9 +137,30 @@ The SparkerConfig app has an option to disable/enable log entry/log exit stateme
 
 Example:
 
-https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148bac1c6d05/InDesignBrot_helpers/shared/utils.js#L11
+https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/utils.js#L11
+
+# Comments
+
+There are two types of comments: documentation and clarification.
+
+Sensible documentation comments are an asset, and need to be plentiful and added to the code in the right spot. I work hard to add more of this. I follow the JSDoc standard so these can be easily extracted from the code and made into online documentation.
+
+Clarification comments are a problem, and make the code prone to 'comment rot'. I work hard to remove these all together.
 
 # Constants and configuration
+
+As a general rule, I will rarely use any literals in my code. I might make an exception for single characters or simple numerical values like 1 or 2, but even those will often be replaced with named constants.
+
+The named constants are named so that they make clear what they are and it allows the reader of my code to distinguish between things that might be the same value, but mean different things. 
+
+E.g. I might use a state machine algorithm, where `STATE_IDLE = 0` and also I will have a `LOG_LEVEL_NONE = 0`. If I were to use literal `0` in my code it would not be clear whether I meant `STATE_IDLE` or `LOG_LEVEL_NONE`. 
+
+By naming the constants the code becomes much easier to grok.
+
+I tend to separate my constants into two classes: 'readability' constants like `UXES.G.LOG_LEVEL_NONE`, and 'configuration' constants like `UXES.S.LOG_LEVEL`
+
+https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/globals.js
+https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/tweakableSettings.js
 
 # InDesign Debugging in CEP/JS/ExtendScript
 
@@ -147,9 +168,13 @@ The CEPSparker meta-project
 ```
 defaults write "com.adobe.indesign" NSAppSleepDisabled -bool YES
 ```
-# Reduce globals
+# Namespacing/Modules/Reduce globals
 
-To reduce the footprint in the global space, I use a namespacing approach. All framework functions, settings, constants are contained within a JavaScript object that functions as a namespace.
+To reduce the footprint in the global space, I use a namespacing approach. 
+
+Node.js and UXPScript also can use modules, but that does not work well in ExtendScript, so I am using a more primitive approach that works in ExtendScript too.
+
+All framework functions, settings, constants are contained within a JavaScript object that functions as a namespace.
 
 This reduces the chances of clashes between names. 
 

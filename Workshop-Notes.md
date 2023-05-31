@@ -37,7 +37,7 @@ https://github.com/zwettemaan/InDesignBrot/tree/main
 
 Note: the SparkerConfig app can be used to create any kind of 'sparker' meta-project framework. The `Templates` subfolder can be used to carry any kind of project structure.
 
-# Hands on
+# Hands On UXPScriptSparker
 
 Preparation for the hands on session: https://coppieters.nz/?p=696
 
@@ -87,13 +87,21 @@ Both meta-projects come with pre-made VSCode workspace files.
 
 In VSCode, select _File - Open Workspace from File..._ and navigate into the ColoredTextFrames/VSCode directory, then open the `ColoredTextFrames.code-workspace` file. Trust the authors when asked the question.
 
-That will also give you a one or more pre-made ExtendScript debug configurations. There is one config in UXPScriptSparker, and there are multiple useful debug configs in the CEPSparker meta-project.
+That will also give you a one or more pre-made ExtendScript debug configurations. 
 
-When running an ExtendScript debug configuration, as soon as you hit the 'Play' button, you need to bring InDesign to the foreground: for some reason, scripts don't run well in InDesign Desktop unless the application is frontmost.
+There is one config in UXPScriptSparker, and there are multiple useful debug configs in the CEPSparker meta-project.
+
+When running an ExtendScript debug configuration, as soon as you hit the 'Play' button, you need to bring the InDesign application to the foreground (e.g. use Command-Tab or Alt-Tab). 
+
+For some reason, ExtendScripts don't run well in InDesign Desktop unless the application is frontmost. 
 
 # UXPScript Debugging
 
-UXPScript debugging for InDesign is done by using the _Adobe UXP Developer Tool_. Launch InDesign, then launch the tool, and click _Debug_. Drag and drop the `run_as_UXPScript.idjs` file into the window to start the debug session.
+UXPScript debugging for InDesign is done by using the _Adobe UXP Developer Tool_. 
+
+Launch InDesign, then launch the tool, and click _Debug_. 
+
+Drag and drop the `run_as_UXPScript.idjs` file into the window to start the debug session.
 
 # Logging
 
@@ -121,7 +129,7 @@ function myfunc() {
 }
 ```
 
-The second form will auto-adjust when we later decide that the method should be renamed to 'myBetterFunc', or when we re-use a blob of code from one method to a similar method.
+The second form will auto-adjust when we should later decide that the method should be renamed to 'myBetterFunc', or when we copy-paste a blob of code from one method to a similar method.
 
 ## Log Entry, Log Exit
 
@@ -178,27 +186,29 @@ All framework functions, settings, constants are contained within a JavaScript o
 
 This reduces the chances of clashes between names. 
 
-The SparkerConfig app allows customizing the namespace used - I tend to use a 4-letter code for the global namespace for the framework.
+The SparkerConfig app allows customizing the namespace used. I tend to use a 4-letter code for the global namespace for the framework.
+
+UXPScriptSparker uses `UXES` by default. You can keep this or change this, as desired.
 
 # DRY (Don’t Repeat Yourself)
 
-Extensive code sharing between UXPScript/ExtendScript/CEP/Node
+Code sharing between UXPScript/ExtendScript/CEP/Node
 
 I have an extensive library of 'stuff I've written before' and I find myself going back into my forest of git repos to dig up some function I wrote here or there. 
 
 Often the function was written 'inside' one environment or the other.
 
-The last few years, I've started writing most of my JS toolbox code in a cross-platform manner.
+The last few years, I've started structuring most of my JS toolbox code in a cross-platform manner.
 
 That means, I am aiming for the lowest common denominator (ExtendScript), and writing code that works in ExtendScript as well as in UXPScript and Node/JS.
 
-In order to help that process, all platform-dependent code is moved behind a set of APIs that provide commonly needed functionality. 
-
+In order to assist with that process, all platform-dependent code is moved behind a set of APIs that provide commonly needed functionality.
+ 
 For example, calling `UXES.alert(msg)` will work in all environments. 
 
-The rest of the body of code will never call `alert()` directly. It will always call `UXES.alert` and make the rest of the code oblivious to platform dependencies.
+The rest of the body of code will never call, say, ExtendScript's `alert()` directly. It will always call `UXES.alert()` and will make the rest of the code oblivious to platform dependencies.
 
-The approach is similar to the concepts behind a PC BIOS or device drivers: hide the specifics behind some API.
+The approach is similar to the ideas behind the use of a PC BIOS or device drivers: they hide the specifics behind some API.
 
 To see how this can work, you can have a look at a starter project generated from UXPScriptSparker or CEPSparker.
 
@@ -218,7 +228,29 @@ https://github.com/zwettemaan/InDesignBrot/blob/088b84520f1cfbfbfa1f44f98f53148b
 
 # JSDoc, VSCode, TypeScript
 
-No protective closures!
+A useful feature of VSCode is that it will use JSDoc comments in the source code and will show these when hovering over some related source code.
+
+In the past I often used 'protective closures' where I placed some code inside a nameless function:
+```
+(function() {
+
+var SomeGlobalVar;
+...
+
+UXES.exportedFunction = function exportedFunction() {
+...
+}
+
+...
+
+})();
+
+This construct made `exportedFunction` available outside of the protective closure, by way of the `UXES` namespace, while `SomeGlobalVar` is only accessible inside the protective closure. 
+
+However this does not work well with VSCode and JSDoc. Even though `exportedFunction` is exported, none of the JSDoc info added to it is used by VSCode.
+
+# Hands On CEPSparker
+
 
 # JSInterface
 

@@ -50,9 +50,7 @@ Run the script `localDebugInstall` (on Mac, it has a `.command` file name extens
 
 Run the script `setupLocalLinks`
 
-
-
-
+From here we'll do some spelunking in files and folders.
 
 # Reduce globals
 

@@ -53,4 +53,4 @@ Example:
 
 https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/utils.js#L11
 
-These functions are also very handle bottlenecks: I often write little additional bits of code inside the `logEntry` or `logExit` code to detect a certain circumstance, and call `debugger` when it arises.
+These functions are also very handle bottlenecks for debugging. I often write little additional bits of code inside the `logEntry` or `logExit` code to detect a certain circumstance, and call `debugger` when it arises.

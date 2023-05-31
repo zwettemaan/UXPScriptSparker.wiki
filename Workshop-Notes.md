@@ -4,7 +4,7 @@
 
 [Don't Copy to Debug](https://github.com/zwettemaan/UXPScriptSparker/wiki/Don't-copy-to-debug)
 
-[VSCode Workspaces/ExtendScript debugging](https://github.com/zwettemaan/UXPScriptSparker/wiki/VSCode-workspaces-ExtendScript-debugging)
+[ExtendScript Debugging](https://github.com/zwettemaan/UXPScriptSparker/wiki/ExtendScript-Debugging)
 
 [UXPScript Debugging](https://github.com/zwettemaan/UXPScriptSparker/wiki/UXPScript-Debugging)
 
@@ -21,6 +21,8 @@
 [JSDoc, VSCode, TypeScript](https://github.com/zwettemaan/UXPScriptSparker/wiki/JSDoc,-VSCode,-TypeScript)
 
 [Hands On CEPSparker](https://github.com/zwettemaan/UXPScriptSparker/wiki/Hands-On-CEPSparker)
+
+[ExtendScript Debugging For CEP](https://github.com/zwettemaan/UXPScriptSparker/wiki/ExtendScript-Debugging-For-CEP)
 
 # JSInterface
 

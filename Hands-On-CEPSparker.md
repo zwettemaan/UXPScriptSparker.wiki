@@ -1,10 +1,10 @@
-Make a copy of the `CEPSparker` folder and give it a new descriptive name (e.g. `SampleImageServer`).
+Make a copy of the `CEPSparker` folder and give it a new descriptive name (e.g. `ImageBrowser`).
 
-Open the `SampleImageServer` folder in Explorer or Finder.
+Open the `ImageBrowser` folder in Explorer or Finder.
 
 Run the _SparkerConfig_ app.
 
-Leave everything as-is, except for the `STARTERCODE` - pick `ImageBrowser`, and the various names: change them into _ImageBrowser_. None of this is terribly important.
+Leave everything as-is, except for the `STARTERCODE` - pick `ImageBrowser`. You can also adjust the various names: e.g. change them into _ImageBrowser_. 
 
 <img width="607" alt="Screenshot 2023-05-31 at 3 55 59 PM" src="https://github.com/zwettemaan/UXPScriptSparker/assets/3396477/e2d63bd6-e41d-48bb-a580-6c63431cf3a2">
 

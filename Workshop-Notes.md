@@ -1,139 +1,18 @@
 [CEPSparker and UXPScriptSparker](https://github.com/zwettemaan/UXPScriptSparker/wiki/CEPSparker-and-UXPScriptSparker)
 
-# Hands On UXPScriptSparker
+[Hands On UXPScriptSparker](https://github.com/zwettemaan/UXPScriptSparker/wiki/Hands-On-UXPScriptSparker)
 
-Preparation for the hands on session: https://coppieters.nz/?p=696
+[Don't Copy to Debug](https://github.com/zwettemaan/UXPScriptSparker/wiki/Don't-copy-to-debug)
 
-Make a copy of the `UXPScriptSparker` folder and give it a new descriptive name (e.g. `ColoredTextFrames`).
+[VSCode Workspaces/ExtendScript debugging](https://github.com/zwettemaan/UXPScriptSparker/wiki/VSCode-workspaces-ExtendScript-debugging)
 
-Open the `ColoredTextFrames` folder in Explorer or Finder.
+[UXPScript Debugging](https://github.com/zwettemaan/UXPScriptSparker/wiki/UXPScript-Debugging)
 
-To run scripts we use a command line. 
+[Logging](https://github.com/zwettemaan/UXPScriptSparker/wiki/Logging)
 
-On Windows, we need to start a CMD window and navigate into the `Windows` folder; we'll be running `.bat` files.
+[Comments](https://github.com/zwettemaan/UXPScriptSparker/wiki/Comments)
 
-On Mac, we can start a Terminal and navigate into the `Mac` folder; we'll be running `.command` files.
-
-Run the _SparkerConfig_ app.
-
-Leave everything as-is, except for the `STARTERCODE` - pick `ColoredTextFrames`, and the names: change them into _ColoredTextFrames_ and _Colored Text Frames_
-
-<img width="597" alt="Screenshot 2023-05-31 at 2 10 58 PM" src="https://github.com/zwettemaan/UXPScriptSparker/assets/3396477/dd3f0913-76ec-42ba-8e53-786dc78d5680">
-
-Click _Generate_
-
-Now navigate into the `devtools` Folder and run the script `detachFromUXPScriptSparker`. 
-
-This will 'decouple' our new `ColoredTextFrames` project from its parent meta-project, so it can start leading an independent life (e.g. you could now put it into its own repository). 
-
-If you don't do this, the project would remain tied to the repository for the meta-project, which we don't want.
-
-Run the script `localDebugInstall`.
-
-Start InDesign 2023 and navigate to the Scripts panel. 
-
-Run either `User - ColoredTextFrames - run_as_ExtendScript.jsx` or `User - ColoredTextFrames - run_as_UXPScript.idjs`
-
-# Don't copy to debug
-
-Both meta-projects, _CEPSparker_ and _UXPScriptSparker_, are set up to avoid 'install to debug' or 'copy to debug'. 
-
-In my experience, many developers will take their source code and then install it into the target Creative Cloud application, duplicating a whole host of files in the process. 
-
-Having two copies of source code on your computer is an invitation for disaster. 
-
-In the past, I used this approach too and invariably found myself editing the wrong copy of the source code, as I was stepping in the debugger and making tweaks to the installed code rather than the code in the repository.
-
-The helper scripts in the Sparker meta-projects instead use symbolic links to make the source code 'appear' in the application's designated folders, so there is ever only one copy of the source code and any changes you'd make will be to the actual source code in the local copy of the repository.
-
-# VSCode workspaces/ExtendScript debugging
-
-Both meta-projects come with pre-made VSCode workspace files. 
-
-In VSCode, select _File - Open Workspace from File..._ and navigate into the ColoredTextFrames/VSCode directory, then open the `ColoredTextFrames.code-workspace` file. Trust the authors when asked the question.
-
-That will also give you a one or more pre-made ExtendScript debug configurations. 
-
-There is one config in UXPScriptSparker, and there are multiple useful debug configs in the CEPSparker meta-project.
-
-When running an ExtendScript debug configuration, as soon as you hit the 'Play' button, you need to bring the InDesign application to the foreground (e.g. use Command-Tab or Alt-Tab). 
-
-For some reason, ExtendScripts don't run well in InDesign Desktop unless the application is frontmost. 
-
-# UXPScript Debugging
-
-UXPScript debugging for InDesign is done by using the _Adobe UXP Developer Tool_. 
-
-Launch InDesign, then launch the tool, and click _Debug_. 
-
-Drag and drop the `run_as_UXPScript.idjs` file into the window to start the debug session.
-
-# Logging
-
-Extensive logging is a powerful tool when it comes to diagnosing and debugging, but unless this is done properly from the start of the project, it is often dropped by the way-side and instead all bits and bobs with 'ad-hoc' logging statements are then plastered into the code when some problem emerges. 
-
-Having been caught out too many times in my past, I now will always _first_ make sure logging infrastructure is part of the project. 
-
-Both meta-projects contain logger modules which support typical things like log levels, log-to-console and log-to-file. Extensive logging also goes hand-in-hand with defensive code: your code should _never_ fail silently. If anything is wrong or odd, emit a log entry.
-
-## Log method context
-
-The logging infrastructure provided will deduct the name of the method so we never need to mention the name of the method. 
-
-In other words, don't do
-
-```
-function myfunc() {
-   UXES.logError("myfunc", "something bad happened");
-}
-```
-instead do:
-```
-function myfunc() {
-   UXES.logError(arguments, "something bad happened");
-}
-```
-
-The second form will auto-adjust when we should later decide that the method should be renamed to 'myBetterFunc', or when we copy-paste a blob of code from one method to a similar method.
-
-## Log Entry, Log Exit
-
-I also am a strong advocate of consistent logging of entry and exit into and out of methods. 
-
-Often I need to debug a situation where I cannot use a debugger tool, and switching on entry/exit logs is one way I can still figure out what is going on.
-
-This needs to be done from the start of the project and religiously adhered to.
-
-Caveats: don't emit logging from functions that are used by the logging framework.
-
-The SparkerConfig app has an option to disable/enable log entry/log exit statements; I strongly recommend this be turned on.
-
-Example:
-
-https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/utils.js#L11
-
-# Comments
-
-There are two types of comments: documentation and clarification.
-
-Sensible documentation comments are an asset, and need to be plentiful and added to the code in the right spot. I work hard to add more of this. I follow the JSDoc standard so these can be easily extracted from the code and made into online documentation.
-
-Clarification comments are a problem, and make the code prone to 'comment rot'. I work hard to remove these all together.
-
-# Constants and configuration
-
-As a general rule, I will rarely use any literals in my code. I might make an exception for single characters or simple numerical values like 1 or 2, but even those will often be replaced with named constants.
-
-The named constants are named so that they make clear what they are and it allows the reader of my code to distinguish between things that might be the same value, but mean different things. 
-
-E.g. I might use a state machine algorithm, where `STATE_IDLE = 0` and also I will have a `LOG_LEVEL_NONE = 0`. If I were to use literal `0` in my code it would not be clear whether I meant `STATE_IDLE` or `LOG_LEVEL_NONE`. 
-
-By naming the constants the code becomes much easier to grok.
-
-I tend to separate my constants into two classes: 'readability' constants like `UXES.G.LOG_LEVEL_NONE`, and 'configuration' constants like `UXES.S.LOG_LEVEL`
-
-https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/globals.js
-https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/tweakableSettings.js
+[Constants and Configuration](https://github.com/zwettemaan/UXPScriptSparker/wiki/Constants-and-Configuration)
 
 # Namespacing/Modules/Reduce globals
 

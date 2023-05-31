@@ -14,11 +14,11 @@
 
 [Constants and Configuration](https://github.com/zwettemaan/UXPScriptSparker/wiki/Constants-and-Configuration)
 
-(Namespacing Modules Reduce globals)[https://github.com/zwettemaan/UXPScriptSparker/wiki/Namespacing-Modules-Reduce-globals]
+[Namespacing Modules Reduce globals](https://github.com/zwettemaan/UXPScriptSparker/wiki/Namespacing-Modules-Reduce-globals)
 
-(DRY (Don’t Repeat Yourself))[https://github.com/zwettemaan/UXPScriptSparker/wiki/DRY-(Don%E2%80%99t-Repeat-Yourself)]
+[DRY (Don’t Repeat Yourself)](https://github.com/zwettemaan/UXPScriptSparker/wiki/DRY-(Don%E2%80%99t-Repeat-Yourself))
 
-(JSDoc, VSCode, TypeScript)[https://github.com/zwettemaan/UXPScriptSparker/wiki/JSDoc,-VSCode,-TypeScript]
+[JSDoc, VSCode, TypeScript](https://github.com/zwettemaan/UXPScriptSparker/wiki/JSDoc,-VSCode,-TypeScript)
 
 # Hands On CEPSparker
 

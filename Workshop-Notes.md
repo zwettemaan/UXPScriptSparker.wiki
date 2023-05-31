@@ -8,7 +8,11 @@ These are two meta-projects.
 
 Both of these meta-projects are like Swiss army knives: they contain a whole bunch of useful tools into a single meta-project and allow me to start a new project with all the infrastructure I will need: logging, debugging, testing, utilities and tools, building...
 
-They both contain a subfolder 'Templates' with a lot of template code - code that is not runnable as-is, but first needs to go through a search-and-replace process to make it into actual code.
+Everything is written out long-hand and effort was made to make it human-readable. 
+
+A developer should be able to at least verify what each script does, and, if desired, tweak them if they want to.
+
+Both meta-projects contain a subfolder 'Templates' with a lot of template code - code that is not runnable as-is, but first needs to go through a search-and-replace process to make it into actual code.
 
 https://github.com/zwettemaan/CEPSparker/tree/master/Templates
 https://github.com/zwettemaan/UXPScriptSparker/tree/main/Templates
@@ -37,45 +41,72 @@ Note: the SparkerConfig app can be used to create any kind of 'sparker' meta-pro
 
 Preparation for the hands on session: https://coppieters.nz/?p=696
 
-Open the UXPScriptSparker folder in Explorer or Finder, and navigate into `Windows` or `Mac`.
+Make a copy of the `UXPScriptSparker` folder and give it a new descriptive name (e.g. `ColoredTextFrames`).
 
-Run the SparkerConfig app.
+Open the `ColoredTextFrames` folder in Explorer or Finder.
 
-Leave everything as-is, except for the `STARTERCODE` - pick `ColoredTextFrames`.
+To run scripts we use a command line. 
+
+On Windows, we need to start a CMD window and navigate into the `Windows` folder; we'll be running `.bat` files.
+
+On Mac, we can start a Terminal and navigate into the `Mac` folder; we'll be running `.command` files.
+
+Run the script `localDebugInstall`.
+
+Run the _SparkerConfig_ app.
+
+Leave everything as-is, except for the `STARTERCODE` - pick `ColoredTextFrames`, and the names: change them into _ColoredTextFrames_ and _Colored Text Frames_
+
+<img width="597" alt="Screenshot 2023-05-31 at 2 10 58 PM" src="https://github.com/zwettemaan/UXPScriptSparker/assets/3396477/dd3f0913-76ec-42ba-8e53-786dc78d5680">
 
 Click _Generate_
 
-On Windows, start a CMD window and navigate into the `Windows` folder. 
-On Mac, start a Terminal and navigate into the `Mac` folder.
+Now navigate into the `devtools` Folder and run the script `detachFromUXPScriptSparker`. 
 
-Run the script `localDebugInstall` (on Mac, it has a `.command` file name extension; on Windows it's a `.bat`).
+This will 'decouple' our new `ColoredTextFrames` project from its parent meta-project, so it can start leading an independent life (e.g. you could now put it into its own repository). 
 
-Run the script `setupLocalLinks`
+If you don't do this, the project would remain tied to the repository for the meta-project, which we don't want.
+
+Start InDesign 2023 and navigate to the Scripts panel. Run either `User - ColoredTextFrames - run_as_ExtendScript.jsx` or `User - ColoredTextFrames - run_as_UXPScript.idjs`
 
 From here we'll do some spelunking in files and folders.
 
 # Don't copy to debug
 
-Both meta-projects are set up to avoid 'install to debug' or 'copy to debug'. 
+Both meta-projects, _CEPSparker_ and _UXPScriptSparker_, are set up to avoid 'install to debug' or 'copy to debug'. 
 
-In many cases, developers will take their source code and then  install it into their target application, duplicating a whole host of files in the process. 
+In my experience, many developers will take their source code and then install it into the target Creative Cloud application, duplicating a whole host of files in the process. 
 
-Having two copies of source code on your computer is an invitation for disaster: in the past, I used this approach too and invariably found myself editing the wrong copy of the source code, as I was stepping in the debugger and making tweaks to the installed code rather than the code in the repositoru.
+Having two copies of source code on your computer is an invitation for disaster. 
 
-The helper scripts in the sparker meta-projects instead use symbolic links to make the source code 'appear' in the application's designated folders, so there is ever only one copy of the source code and any changes you'd make will be to the actual source code in the local copy of the repository.
+In the past, I used this approach too and invariably found myself editing the wrong copy of the source code, as I was stepping in the debugger and making tweaks to the installed code rather than the code in the repository.
+
+The helper scripts in the Sparker meta-projects instead use symbolic links to make the source code 'appear' in the application's designated folders, so there is ever only one copy of the source code and any changes you'd make will be to the actual source code in the local copy of the repository.
 
 # VSCode workspaces
 
-Both meta-projects come with pre-created VSCode workspace files.
+Both meta-projects come with pre-created VSCode workspace files. 
 
-Once you've generated a project, you can simply open the workspace file from VSCode, and 'Trust'.
+In VSCode, select _File - Open Workspace from File..._ and navigate into the ColoredTextFrames/VSCode directory, then open the `ColoredTextFrames.code-workspace` file. Trust the authors when asked the question.
 
-That will also give you a few pre-made debug configurations.
+That will also give you a one or more pre-made ExtendScript debug configurations. There is one config in UXPScriptSparker, and there are multiple useful debug configs in the CEPSparker meta-project.
+
+When running an ExtendScript debug configuration, as soon as you hit the 'Play' button, you need to bring InDesign to the foreground: for some reason, scripts don't run well in InDesign Desktop unless the application is frontmost.
+
+# UXPScript Debugging
+
+UXPScript debugging for InDesign is done by using the _Adobe UXP Developer Tool_. Launch InDesign, then launch the tool, and click _Debug_. Drag and drop the run_as_UXPScript.idjs file into the window to start the debug session.
+
+# Logging
+
+# Constants and configuration
 
 # InDesign Debugging in CEP/JS/ExtendScript
 
 The CEPSparker meta-project 
-
+```
+defaults write "com.adobe.indesign" NSAppSleepDisabled -bool YES
+```
 # Reduce globals
 
 To reduce the footprint in the global space, I use a namespacing approach. All framework functions, settings, constants are contained within a JavaScript object that functions as a namespace.
@@ -146,9 +177,23 @@ csInterface.evalScript(script, function(result) { console.log(result) });
 Efficient debugging, e.g.
 – how to debug the startup code for a panel
 – in a single debug session, debug ExtendScript, CEP JavaScript and browser-side JavaScript, all at the same time. This technique only applies to some Creative Cloud apps.
-Server-based panel UI for easy updating: move the UI code from locally stored ZXP into server-stored scripts. Run the panel UI from an iframe served from a remote host.
+
+# Testing
+
 Test-driven code: write self-testing code
+
+# Debug instrumentation
+
+do while false, try catch
+
+I prefer to see exceptions as something exceptional - i.e. my code will try very hard to NOT throw, and throw/catch is merely an extra safety net to help me catch bugs I did not anticipate.
+
 Write defensive, self-debugging code by adding debug instrumentation
+
+# Remote in CEP
+
+Server-based panel UI for easy updating: move the UI code from locally stored ZXP into server-stored scripts. Run the panel UI from an iframe served from a remote host.
+
 CEPSparker: hit the ground running and generate full-fledged starter code for an extension for any of the Creative Cloud apps.
 JSInterface – the counterpart to CSInterface: Tap the full power of Node/JS from ExtendScript. Make asynchronous calls from ExtendScript into Node/JS.
 Mix and match ExtendScript, CEP JavaScript and UXPScript
@@ -159,3 +204,4 @@ Writing ExtendScript DLLs: how to easily enhance ExtendScript with C++.
 TypeScript-enabled CEP development
 Transmogrifying InDesign EPUB output
 Interesting stuff you can do with InDesign IDML files
+

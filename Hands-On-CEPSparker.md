@@ -18,4 +18,23 @@ If you don't do this, the project would remain tied to the repository for the me
 
 Navigate into `Mac` or `Windows` and run the script `localDebugInstall`.
 
-Start InDesign 2023 and 
+Navigate into the `ImageBrowser/SampleImageServer`.
+
+Run the command
+```
+node server.js
+```
+
+This runs a little web server on `http://localhost:8080`
+
+Start InDesign 2023.
+
+Create a new document.
+
+Bring up the panel via _Windows - Extensions - ImageBrowser_. You should see two thumbnails, served by the `SampleImageServer`.
+
+Click one of the images and see how it appears in the top left corner of the page.
+
+This shows a fairly hare-brained extension in action, but it has enough functionality to show off the debugging infrastructure provided by CEPSparker.
+
+Close the panel and quit InDesign (no save).

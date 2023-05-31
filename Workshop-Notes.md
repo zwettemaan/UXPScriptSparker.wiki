@@ -51,8 +51,6 @@ On Windows, we need to start a CMD window and navigate into the `Windows` folder
 
 On Mac, we can start a Terminal and navigate into the `Mac` folder; we'll be running `.command` files.
 
-Run the script `localDebugInstall`.
-
 Run the _SparkerConfig_ app.
 
 Leave everything as-is, except for the `STARTERCODE` - pick `ColoredTextFrames`, and the names: change them into _ColoredTextFrames_ and _Colored Text Frames_
@@ -67,7 +65,11 @@ This will 'decouple' our new `ColoredTextFrames` project from its parent meta-pr
 
 If you don't do this, the project would remain tied to the repository for the meta-project, which we don't want.
 
-Start InDesign 2023 and navigate to the Scripts panel. Run either `User - ColoredTextFrames - run_as_ExtendScript.jsx` or `User - ColoredTextFrames - run_as_UXPScript.idjs`
+Run the script `localDebugInstall`.
+
+Start InDesign 2023 and navigate to the Scripts panel. 
+
+Run either `User - ColoredTextFrames - run_as_ExtendScript.jsx` or `User - ColoredTextFrames - run_as_UXPScript.idjs`
 
 # Don't copy to debug
 
@@ -170,19 +172,15 @@ I tend to separate my constants into two classes: 'readability' constants like `
 https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/globals.js
 https://github.com/zwettemaan/InDesignBrot/blob/main/InDesignBrot_helpers/shared/tweakableSettings.js
 
-# InDesign Debugging in CEP/JS/ExtendScript
-
-The CEPSparker meta-project 
-```
-defaults write "com.adobe.indesign" NSAppSleepDisabled -bool YES
-```
 # Namespacing/Modules/Reduce globals
 
 To reduce the footprint in the global space, I use a namespacing approach. 
 
-Node.js and UXPScript also can use modules, but that does not work well in ExtendScript, so I am using a more primitive approach that works in ExtendScript too.
+Node.js and UXPScript also can use modules, but those do not work well in ExtendScript. 
 
-All framework functions, settings, constants are contained within a JavaScript object that functions as a namespace.
+Instead I am using a more primitive namespacing approach that works in ExtendScript too.
+
+All framework functions, settings, constants are accessible as members of a JavaScript object that functions as a namespace.
 
 This reduces the chances of clashes between names. 
 
@@ -251,6 +249,28 @@ However this does not work well with VSCode and JSDoc. Even though `exportedFunc
 
 # Hands On CEPSparker
 
+Make a copy of the `CEPSparker` folder and give it a new descriptive name (e.g. `SampleImageServer`).
+
+Open the `SampleImageServer` folder in Explorer or Finder.
+
+Run the script `localDebugInstall`.
+
+Run the _SparkerConfig_ app.
+
+Leave everything as-is, except for the `STARTERCODE` - pick `ColoredTextFrames`, and the names: change them into _ColoredTextFrames_ and _Colored Text Frames_
+
+<img width="597" alt="Screenshot 2023-05-31 at 2 10 58 PM" src="https://github.com/zwettemaan/UXPScriptSparker/assets/3396477/dd3f0913-76ec-42ba-8e53-786dc78d5680">
+
+Click _Generate_
+
+Now navigate into the `devtools` Folder and run the script `detachFromUXPScriptSparker`. 
+
+This will 'decouple' our new `ColoredTextFrames` project from its parent meta-project, so it can start leading an independent life (e.g. you could now put it into its own repository). 
+
+If you don't do this, the project would remain tied to the repository for the meta-project, which we don't want.
+
+Start InDesign 2023 and navigate to the Scripts panel. Run either `User - ColoredTextFrames - run_as_ExtendScript.jsx` or `User - ColoredTextFrames - run_as_UXPScript.idjs`
+
 
 # JSInterface
 
@@ -302,3 +322,9 @@ TypeScript-enabled CEP development
 Transmogrifying InDesign EPUB output
 Interesting stuff you can do with InDesign IDML files
 
+# InDesign Debugging in CEP/JS/ExtendScript
+
+The CEPSparker meta-project 
+```
+defaults write "com.adobe.indesign" NSAppSleepDisabled -bool YES
+```

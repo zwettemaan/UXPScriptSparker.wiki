@@ -35,6 +35,8 @@ Bring up the panel via _Windows - Extensions - ImageBrowser_. You should see two
 
 Click one of the images and see how it appears in the top left corner of the page.
 
-This shows a fairly hare-brained extension in action, but it has enough functionality to show off the debugging infrastructure provided by CEPSparker.
+<img width="1253" alt="Screenshot 2023-05-31 at 7 31 29 PM" src="https://github.com/zwettemaan/UXPScriptSparker/assets/3396477/4ea61545-5b14-4842-a6e7-2cec991f36bf">
+
+This is not a very powerful extension, but it has enough functionality to show off the debugging infrastructure provided by CEPSparker.
 
 Close the panel and quit InDesign (no save).

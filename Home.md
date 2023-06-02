@@ -14,6 +14,8 @@ On Windows you might have to contend with some blue _Windows Defender_ '_Windows
 
 On Mac, you need to de-quarantine the software. Right-click the `initialSetupConfigApp.command`. Then click the `Open` button.
 
+You might need to allow the Terminal program to proceed: by default command line script are blocked from accessing files and features. When alerted, go to the _System Settings - Privacy and Security_, and allow the Terminal to perform the operation it wants to perform.
+
 ![Screenshot-2023-04-24-at-10 28 44-AM](https://user-images.githubusercontent.com/3396477/233925472-472e37d2-879a-4a9d-bb9c-c5bc1accb736.png)
 
 ![Screenshot-2023-04-24-at-10 28 53-AM](https://user-images.githubusercontent.com/3396477/233925500-77a6716f-8e06-487c-8009-bff751fe20f1.png)
